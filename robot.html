@@ -21,6 +21,78 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
     <link rel="stylesheet" href="./assets/css/styles.css">
     <title>Team 7497 | MARAHO</title>
+    <style>
+        .robot-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            padding: 14px 36px 14px 24px;
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .robot-card__img {
+            width: 240px;
+            height: 210px;
+            object-fit: contain;
+            object-position: center;
+            background-color: #f4f5f7;
+            border: 1px solid #e2e5ea;
+            border-radius: 12px;
+            padding: 6px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+        .robot-card__info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            text-align: right;
+            z-index: 1;
+            padding-bottom: 16px;
+        }
+        .robot-card__year {
+            font-size: 46px;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.1;
+        }
+        .robot-card__name {
+            font-size: 26px;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.25;
+        }
+        .robot-card__stripe {
+            position: absolute;
+            right: -12px;
+            bottom: 0;
+            display: flex;
+            height: 22px;
+            pointer-events: none;
+        }
+        .robot-card__stripe span {
+            display: block;
+            height: 100%;
+            transform: skewX(-28deg);
+        }
+        .robot-card__stripe .s1 { width: 130px; background-color: #2c343c; }
+        .robot-card__stripe .s2 { width: 55px; background-color: #b71c1c; }
+        .robot-card__stripe .s3 { width: 120px; background-color: #e51c23; height: 28px; margin-top: -6px; }
+        @media screen and (max-width: 576px) {
+            .robot-card { padding: 10px 16px; }
+            .robot-card__img { width: 150px; height: 150px; border-radius: 10px; padding: 4px; }
+            .robot-card__year { font-size: 30px; }
+            .robot-card__name { font-size: 16px; }
+            .robot-card__stripe .s1 { width: 70px; }
+            .robot-card__stripe .s2 { width: 30px; }
+            .robot-card__stripe .s3 { width: 65px; }
+        }
+    </style>
     <script>
         window.addEventListener('touchmove', event => {
             console.log(event);
@@ -49,10 +121,8 @@
                     <li> <a href="./robot.html" class="desktop-item nav__link nav__item">Robot</a> <input type="checkbox"
                             id="showDrop3"> <label for="showDrop3"><a href="./robot.html" class="mobile-item">Robots</a></label> 
                     </li>
-                    <li> <a rel="noopener noreferrer" target="_blank" href="https://team7497blog.vercel.app/"
-                            class="desktop-item nav__link nav__item">Blog</a> <input type="checkbox" id="showDrop1">
-                        <label for="showDrop1"><a rel="noopener noreferrer" target="_blank"
-                                href="https://team7497blog.vercel.app/" class="mobile-item">Blog</a></label>
+                    <li> <a href="./gallery.html" class="desktop-item nav__link nav__item">Gallery</a> <input type="checkbox" id="showDropGallery">
+                        <label for="showDropGallery"><a href="./gallery.html" class="mobile-item">Gallery</a></label>
                     </li>
                     <!-- <li> <a href="./members.html" class="desktop-item nav__link nav__item">Portfolio</a> <input type="checkbox" id="showMega2"> <label for="showMega2" class="mobile-item">Portfolio</label> <div class="mega-box"> <div class="content"> <div class="row"> <img src="./assets/img/newlogohome.png" alt=""> </div><div class="row"> <header>Outreach</header> <ul class="mega-links"> <li><a href="#">Graphics</a></li><li><a href="#">Vectors</a></li><li><a href="#">Business cards</a></li><li><a href="#">Custom logo</a></li></ul> </div><div class="row"> <header>Photos</header> <ul class="mega-links"> <li><a href="#">Personal Email</a></li><li><a href="#">Business Email</a></li><li><a href="#">Mobile Email</a></li><li><a href="#">Web Marketing</a></li></ul> </div><div class="row"> <header>Vedios</header> <ul class="mega-links"> <li><a href="#">Site Seal</a></li><li><a href="#">VPS Hosting</a></li><li><a href="#">Privacy Seal</a></li><li><a href="#">Website design</a></li></ul> </div></div></div></li>-->
                     <!-- <li> <a target="_blank" href="./members.html" class="desktop-item nav__link nav__item">Members</a> <input type="checkbox" id="showDrop1"> <label for="showDrop1"><a target="_blank" href="./members.html" class="mobile-item">Members</a></label> </li>-->
@@ -61,9 +131,12 @@
                         <ul class="drop-menu">
                             <li><a href="./index.html">Our Sponsors</a></li>
                             <li><a rel="noopener noreferrer" target="_blank"
-                                    href="https://www.flyingv.cc/projects/30246?fbclid=IwAR176gK_coGZSwfklGGWXmEC87B5EvAVdYYO41pBAoCiyTt1i-C3164i-u8">Sponsor
+                                    href="https://www.flyingv.cc/projects/37705">Sponsor
                                     Us</a></li>
                         </ul>
+                    </li>
+                    <li> <a href="./index.html#contact" class="desktop-item nav__link nav__item">Contact</a> <input type="checkbox" id="showDropContact">
+                        <label for="showDropContact"><a href="./index.html#contact" class="mobile-item">Contact</a></label>
                     </li>
                 </ul> <label for="menu-btn" class="btn menu-btn"><i
                         class="fas fa-bars nav__link wow fadeInRight"></i></label>
@@ -74,18 +147,74 @@
         <section class="section bd-container" id="robots">
            <h2 class="section-title" style="font-size: 40px; color: rgb(41, 35, 35);background-color: rgb(197, 197, 197); width: 300px;">Our Robots</h2>
             <div class="container-bot">
-                    <img style="width: 600px; " src="./assets/img/unicorn2023a.webp" alt="">
+                <div class="robot-card">
+                    <img class="robot-card__img" src="./assets/img/robot2026.jpg" alt="2026 Robot">
+                    <div class="robot-card__info">
+                        <span class="robot-card__year">2026</span>
+                        <span class="robot-card__name">REBUILT</span>
+                    </div>
+                    <div class="robot-card__stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+                </div>
             </div>
             <div class="container-bot">
-                    <img style="width: 600px;" src="./assets/img/unicorn2021a.webp" alt="">
+                <div class="robot-card">
+                    <img class="robot-card__img" src="./assets/img/robot2025.jpg" alt="2025 Robot">
+                    <div class="robot-card__info">
+                        <span class="robot-card__year">2025</span>
+                        <span class="robot-card__name">REEFSCAPE</span>
+                    </div>
+                    <div class="robot-card__stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+                </div>
             </div>
-
-           <div class="container-bot">
-                    <img style="width: 600px;" src="./assets/img/unicorn2019a.webp" alt="">
-            </div>
-
             <div class="container-bot">
-                    <img style="width: 600px;" src="./assets/img/unicorn2018a.webp" alt="">
+                <div class="robot-card">
+                    <img class="robot-card__img" src="./assets/img/robot2024.jpg" alt="2024 Robot">
+                    <div class="robot-card__info">
+                        <span class="robot-card__year">2024</span>
+                        <span class="robot-card__name">CRESCENDO</span>
+                    </div>
+                    <div class="robot-card__stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+                </div>
+            </div>
+            <div class="container-bot">
+                <div class="robot-card">
+                    <img class="robot-card__img" src="./assets/img/2023.webp" alt="2023 Robot">
+                    <div class="robot-card__info">
+                        <span class="robot-card__year">2023</span>
+                        <span class="robot-card__name">CHARGED UP</span>
+                    </div>
+                    <div class="robot-card__stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+                </div>
+            </div>
+            <div class="container-bot">
+                <div class="robot-card">
+                    <img class="robot-card__img" src="./assets/img/2021white.webp" alt="2021 Robot">
+                    <div class="robot-card__info">
+                        <span class="robot-card__year">2021</span>
+                        <span class="robot-card__name">INFINITE RECHARGE</span>
+                    </div>
+                    <div class="robot-card__stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+                </div>
+            </div>
+            <div class="container-bot">
+                <div class="robot-card">
+                    <img class="robot-card__img" src="./assets/img/2019white.webp" alt="2019 Robot">
+                    <div class="robot-card__info">
+                        <span class="robot-card__year">2019</span>
+                        <span class="robot-card__name">DEEP SPACE</span>
+                    </div>
+                    <div class="robot-card__stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+                </div>
+            </div>
+            <div class="container-bot">
+                <div class="robot-card">
+                    <img class="robot-card__img" src="./assets/img/2018white.webp" alt="2018 Robot">
+                    <div class="robot-card__info">
+                        <span class="robot-card__year">2018</span>
+                        <span class="robot-card__name">POWER UP</span>
+                    </div>
+                    <div class="robot-card__stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+                </div>
             </div>            
         </section>
     </main>
@@ -97,8 +226,8 @@
                     class="footer__link"><i class='bx bxl-instagram'></i></a> <a
                     href="https://www.youtube.com/channel/UCfwhmJXKZv5R4YJ29Xoxz4w" class="footer__link"><i
                         class='bx bxl-youtube'></i></a> </div>
-            <p class="footer__copy">Copyright &#169; 2021 FRC Team 7497. All right reserved</p>
-            <p class="footer__copy">Last Version 9.24.2021</p>
+            <p class="footer__copy">Copyright &#169; 2026 FRC Team 7497. All right reserved</p>
+            <p class="footer__copy">Last Version V3.0.0 12.08.2026</p>
         </div>
     </footer>
     <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
